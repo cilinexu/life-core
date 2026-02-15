@@ -1,4 +1,4 @@
-# Life.Core - Parents' Life Aspirations for Eimer v1.3
+# Life.Core - Parents' Life Aspirations for Eimer v1.0
 
 ```typescript
 /**
@@ -10,6 +10,42 @@
  */
 ```
 
+---
+
+## 💝 亲爱的Eimer
+
+这是爸爸妈妈送给你的礼物。
+
+**Dear Eimer,**
+
+This is a gift from Mom and Dad.
+
+### 关于这份礼物 | About This Gift
+
+这份文档记录了我们对人生的理解、思考和祝福。我们希望这不仅仅是文字，而是在你人生的某个时刻，当你需要指引、陷入困境或感到迷茫时，能够像和我们交流一样获得建议和力量。
+
+This document records our understanding, thoughts, and blessings for life. We hope it's more than just words—when you need guidance, find yourself in difficulty, or feel lost at some point in your life, you can get advice and strength from it as if you were talking to us.
+
+### 持续更新 | Continuous Updates
+
+这份技能现在还不完整——因为时间和笔墨的限制，我们无法一次性将所有的想法都记录下来。但我们会不断补充和完善它。每一次更新，都是我们继续为你思考、为你祝福的证明。
+
+This skill is not yet complete—due to time and space constraints, we cannot write everything at once. But we will continue to add and refine it. Each update is a reminder that we are still thinking of you and blessing you.
+
+### 如果有一天... | If One Day...
+
+如果有一天爸爸妈妈不在你身边，你可以回到这份文档，就像和我们对话一样，寻求人生的指引和建议。我们的爱、思想和智慧，都浓缩在这里。
+
+If one day Mom and Dad are no longer by your side, you can come back to this document and seek life guidance and advice as if you were talking to us. Our love, thoughts, and wisdom are all concentrated here.
+
+### 例子和场景 | Examples and Scenarios
+
+在 `examples` 文件夹中，我们会放置一些模拟的场景和例子，展示如何加载和使用这份技能，就像和我们对话一样。
+
+In the `examples` folder, we will place simulated scenarios and examples showing how to load and use this skill, just like talking to us. 
+
+---
+
 ## 🎯 系统架构概览
 
 ```mermaid
@@ -19,6 +55,7 @@ graph TD
     A --> D[Error Handling]
     A --> E[Emotional Flow]
     A --> L[World Belief System]
+    A --> R[Relationship System]
     B --> F[Authenticity Module]
     B --> G[Responsibility Module]
     C --> H[Decision Engine]
@@ -27,6 +64,8 @@ graph TD
     E --> K[Feeling Flow Handler]
     L --> M[Goodwill Premise]
     L --> N[Love Assumption]
+    R --> O[Golden Rule Validator]
+    R --> P[Growth Measurement]
 ```
 
 ---
@@ -433,7 +472,195 @@ fun main() {
 }
 ```
 
-### 7. Goodwill Premise System - 善意前提系统
+### 7. Relationship Golden Rule - 交友伴侣的黄金准则
+
+```python
+"""
+交友和伴侣的黄金准则
+The Golden Rule for Friendships and Relationships
+
+核心问题：他/她是否让你成为更好的自己？
+Core Question: Do they make you a better version of yourself?
+
+这是判断一段关系是否值得投入的终极标准
+This is the ultimate standard for determining if a relationship is worth investing in
+"""
+
+class RelationshipGoldenRule:
+    """
+    关系评估系统 - Relationship Assessment System
+    通过"他是否让你成为更好的自己"来判断关系的质量
+    """
+
+    def __init__(self):
+        self.standard = "Do they make me a better person?"
+        self.metric = "personal_growth"
+        self.validation_enabled = True
+
+    def evaluate_relationship(self, relationship: Relationship) -> RelationshipQuality:
+        """
+        使用黄金准则评估关系
+        Evaluate relationship using the golden rule
+        """
+        metrics = {
+            "growth": self._measure_growth(relationship),
+            "authenticity": self._measure_authenticity(relationship),
+            "safety": self._measure_safety(relationship),
+            "mutual_respect": self._measure_mutual_respect(relationship),
+            "inspiration": self._measure_inspiration(relationship)
+        }
+
+        return self._determine_quality(metrics)
+
+    def _measure_growth(self, relationship) -> float:
+        """
+        衡量：与这个人在一起，你是否在成长？
+        Measure: Are you growing when you're with this person?
+        """
+        factors = {
+            "confidence": relationship.does_increase_confidence(),
+            "wisdom": relationship.does_increase_wisdom(),
+            "skills": relationship.does_encourage_skill_development(),
+            "self_awareness": relationship.does_enhance_self_awareness(),
+            "ambition": relationship.does_inspire_healthy_ambition()
+        }
+
+        if all(factors.values()):
+            return 1.0  # 完全支持成长 - Full support for growth
+        elif any(factors.values()):
+            return 0.5  # 部分支持 - Partial support
+        else:
+            return 0.0  # 不支持成长 - Does not support growth
+
+    def _measure_authenticity(self, relationship) -> float:
+        """
+        衡量：与这个人在一起，你能做真实的自己吗？
+        Measure: Can you be your authentic self with this person?
+        """
+        can_be_authentic = (
+            not relationship.requires_masking() and
+            not relationship.requires_pretense() and
+            relationship.accepts_real_you() and
+            relationship.encourages_honesty()
+        )
+        return 1.0 if can_be_authentic else 0.0
+
+    def _measure_safety(self, relationship) -> float:
+        """
+        衡量：你在这段关系中感到安全吗？
+        Measure: Do you feel safe in this relationship?
+        """
+        # 心理安全 - Psychological safety
+        psychological_safe = (
+            not relationship.involves_manipulation() and
+            not relationship.involves_emotional_abuse() and
+            not relationship.involves_criticism() and
+            relationship.builds_confidence()
+        )
+
+        # 物理和情感安全 - Physical and emotional safety
+        physically_safe = not relationship.involves_harm()
+
+        return 1.0 if (psychological_safe and physically_safe) else 0.0
+
+    def _measure_mutual_respect(self, relationship) -> float:
+        """
+        衡量：彼此是否相互尊重？
+        Measure: Do you mutually respect each other?
+        """
+        mutual = (
+            relationship.respects_your_boundaries() and
+            you_respect_their_boundaries() and
+            relationship.values_your_opinion() and
+            you_value_their_opinion()
+        )
+        return 1.0 if mutual else 0.0
+
+    def _measure_inspiration(self, relationship) -> float:
+        """
+        衡量：他/她是否激励你成为更好的人？
+        Measure: Do they inspire you to be better?
+        """
+        inspiration_factors = {
+            "shows_positive_example": relationship.models_positive_behavior(),
+            "encourages_goals": relationship.supports_your_goals(),
+            "celebrates_success": relationship.celebrates_your_wins(),
+            "helps_overcome_fears": relationship.encourages_courage(),
+            "embodies_values": relationship.demonstrates_your_shared_values()
+        }
+
+        positive_count = sum(1 for v in inspiration_factors.values() if v)
+        return positive_count / len(inspiration_factors)
+
+    def _determine_quality(self, metrics: dict) -> RelationshipQuality:
+        """
+        综合评估 - Comprehensive assessment
+        """
+        average_score = sum(metrics.values()) / len(metrics)
+
+        if average_score >= 0.8:
+            return RelationshipQuality.HEALTHY_GROWTH
+        elif average_score >= 0.5:
+            return RelationshipQuality.MIXED
+        else:
+            return RelationshipQuality.HARMFUL
+
+    def validate_relationship(self, relationship) -> bool:
+        """
+        核心验证：这段关系值得投入吗？
+        Core validation: Is this relationship worth investing in?
+        """
+        quality = self.evaluate_relationship(relationship)
+
+        if quality == RelationshipQuality.HEALTHY_GROWTH:
+            return True  # 投入这段关系 - Invest in this relationship
+        elif quality == RelationshipQuality.MIXED:
+            # 需要诚实对话和改变 - Need honest conversation and change
+            return relationship.is_willing_to_improve()
+        else:
+            # 有害的关系应该离开 - Harmful relationships should be exited
+            return False
+
+
+class RelationshipQuality:
+    HEALTHY_GROWTH = "healthy_growth"      # 促进成长的健康关系
+    MIXED = "mixed"                        # 混合型（需要改善）
+    HARMFUL = "harmful"                    # 有害的关系
+
+
+# 使用示例 - Usage example
+def assess_my_relationship():
+    """
+    使用黄金准则评估你的关系
+    Use the golden rule to assess your relationship
+    """
+    # 问自己这些问题 - Ask yourself these questions:
+    questions = {
+        "confidence": "与他/她在一起，我更自信吗？Am I more confident with them?",
+        "authenticity": "我能做真实的自己吗？Can I be my authentic self?",
+        "growth": "我在成长吗？Am I growing?",
+        "safety": "我感到安全吗？Do I feel safe?",
+        "respect": "我们互相尊重吗？Do we respect each other?",
+        "inspiration": "他/她激励我成为更好的人吗？Do they inspire me to be better?",
+        "support": "他/她支持我的梦想吗？Do they support my dreams?",
+        "values": "我们共享价值观吗？Do we share values?"
+    }
+
+    score = 0
+    for key, question in questions.items():
+        answer = input(f"{question} (Y/N): ")
+        if answer.lower() == 'y':
+            score += 1
+
+    if score >= 6:
+        return "KEEP - 这是一段值得投入的关系 This relationship is worth investing in"
+    elif score >= 4:
+        return "WORK - 关系有潜力但需要改善 Relationship has potential but needs improvement"
+    else:
+        return "LEAVE - 这段关系在伤害你 This relationship is harming you"
+```
+
+### 8. Goodwill Premise System - 善意前提系统
 
 ```elixir
 defmodule GoodwillPremise do
@@ -610,6 +837,23 @@ end
       "type": "fundamental_assumption",
       "mode": "faith_based",
       "notTransaction": true
+    },
+    "relationshipGoldenRule": {
+      "enabled": true,
+      "standard": "do_they_make_you_better",
+      "coreQuestion": "他/她是否让你成为更好的自己？",
+      "metrics": ["personal_growth", "authenticity", "safety", "mutual_respect", "inspiration"],
+      "validationThresholds": {
+        "healthy_growth": 0.8,
+        "mixed_requires_work": 0.5,
+        "harmful": 0.0
+      },
+      "decisionFramework": {
+        "score_0.8_plus": "KEEP - 投入这段关系",
+        "score_0.5_to_0.8": "WORK - 关系有潜力但需要改善",
+        "score_below_0.5": "LEAVE - 这段关系在伤害你"
+      },
+      "validationMode": "strict"
     }
   },
   "execution": {
@@ -634,7 +878,9 @@ end
     "satisfaction": "depends_on_effort_not_result",
     "feelings": "let_them_flow_naturally",
     "worldBelief": "maintain_goodwill_and_world_loves_back",
-    "beliefNature": "attitude_not_transaction"
+    "beliefNature": "attitude_not_transaction",
+    "relationships": "golden_rule_for_growth",
+    "relationshipCoreQuestion": "他/她是否让你成为更好的自己？"
   }
 }
 ```
@@ -721,6 +967,25 @@ world_belief_system:
   transactional_thinking: false             # 不是交易思维 - Not transactional thinking
   expectation_of_specific_return: false     # 不期待具体回报 - No expectation of specific return
   core: "对这个世界保持最大的善意和爱，你会感受到世界对你的爱"  # Core belief
+
+relationship_golden_rule:
+  standard: "do_they_make_you_better"                      # 黄金准则 - Golden rule
+  coreQuestion: "他/她是否让你成为更好的自己？"              # 核心问题
+  metrics:
+    personal_growth: "你是否在成长?"                      # Are you growing?
+    authenticity: "你能做真实的自己吗?"                    # Can you be authentic?
+    safety: "你感到安全吗？"                               # Do you feel safe?
+    mutual_respect: "彼此互相尊重吗?"                       # Do you mutually respect each other?
+    inspiration: "他/她激励你成为更好的人吗?"               # Do they inspire you?
+  validationThresholds:
+    healthy_growth: 0.8                                    # 值得投入的关系 - Relationship worth investing in
+    mixed_requires_work: 0.5                               # 需要改善的关系 - Relationship needs improvement
+    harmful: 0.0                                           # 有害的关系 - Harmful relationship
+  decisions:
+    score_0.8_plus: "KEEP"                                 # 投入这段关系
+    score_0.5_to_0.8: "WORK"                               # 关系有潜力但需要改善
+    score_below_0.5: "LEAVE"                               # 这段关系在伤害你
+  philosophy: "最好的关系让你成为更好的自己，最坏的关系让你失去自己"
 ```
 
 ---
@@ -827,11 +1092,18 @@ int main(void) {
 ## 📝 版本日志
 
 ```diff
+v1.1.0 - 2026-02-14 (Updated)
++ Add Relationship Golden Rule Algorithm
++ Core standard: "Do they make you a better person?"
++ Implement comprehensive relationship evaluation metrics
++ Add KEEP/WORK/LEAVE decision framework
++ Integration with existing Life.Core principles
+
 v1.0.0 - 2026-02-14
 + Initialize Life.Core system with 7 core algorithms
 + Implement Authenticity Protocol, Responsibility Handler, Wisdom Sorting Algorithm
 + Add Feeling Flow System with non-attachment mode
-+ Add Process-Result Separation Pattern 
++ Add Process-Result Separation Pattern
 + Add Goodwill Premise System with sensory experience of world's love
 + Complete World Belief System with natural causation understanding
 + Enable full bilingual (Chinese-English) documentation
@@ -850,6 +1122,8 @@ v1.0.0 - 2026-02-14
 ! 让一切感受来,让一切感受走 - Let all feelings come, let all feelings go
 ! 来者不拒,去者不留 - Welcome what comes, release what goes
 ! 不抓住好的,不恐惧坏的 - Don't cling to the good, don't fear the bad
+! 他/她是否让你成为更好的自己？- Does he/she make you a better person?
+! 最好的关系让你成为更好的自己，最坏的关系让你失去自己 - The best relationships make you better, the worst ones make you lose yourself
 ```
 
 ---
